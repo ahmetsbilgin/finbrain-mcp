@@ -22,8 +22,15 @@ def test_insider_transactions_normalized_json(patch_resolvers):
         "total_shares",
         "sec_form4_date",
         "sec_form4_link",
+        "cik",
     ]:
         assert k in row0
+
+    # cik passes through as a zero-padded STRING on stamped rows and stays
+    # null (never "" or 0) on rows without an entity resolution.
+    by_name = {r["insider_name"]: r for r in out["series"]}
+    assert by_name["Selipsky Adam"]["cik"] == "0001018724"
+    assert by_name["Jassy Andrew R"]["cik"] is None
 
     # Date is ISO (v2 returns ISO dates directly)
     assert row0["date"] in ("2024-02-10", "2024-03-08")  # ascending order

@@ -24,7 +24,7 @@ def insider_transactions_by_ticker(req: InsiderReq):
         ticker, name,
         series: [{date, insider_name, relationship, transaction_type,
                   price, shares, usd_value, total_shares,
-                  sec_form4_date, sec_form4_link}, ...],
+                  sec_form4_date, sec_form4_link, cik}, ...],
         series_count, series_total
       }
     CSV: sliced `series` as CSV.

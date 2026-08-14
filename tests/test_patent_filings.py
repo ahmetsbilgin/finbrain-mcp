@@ -10,6 +10,8 @@ def test_patent_filings_normalized_json(patch_resolvers):
     out = ticker_mod.patent_filings_by_ticker(req)
 
     assert out["format"] == "json"
+    stamped = [r for r in out["series"] if r.get("cik")]
+    assert stamped and stamped[0]["cik"] == "0000320193"  # string, zero-padded
     assert out["ticker"] == "AAPL"
     assert out["name"] == "Apple Inc."
     assert out["series_total"] == 2

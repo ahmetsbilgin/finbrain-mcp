@@ -33,7 +33,7 @@ def normalize_government_contracts_ticker(obj: Any) -> Dict:
          "start_date": "2025-06-01", "end_date": "2026-06-01",
          "description": "Aircraft maintenance services",
          "naics_code": "336411", "naics_description": "Aircraft Manufacturing",
-         "contract_award_type": ""},
+         "contract_award_type": "", "cik": "0000936468"},
         ...
       ]
     }
@@ -58,6 +58,7 @@ def normalize_government_contracts_ticker(obj: Any) -> Dict:
                 "naics_code": it.get("naicsCode"),
                 "naics_description": it.get("naicsDescription"),
                 "contract_award_type": it.get("contractAwardType") or "",
+                "cik": it.get("cik"),
             }
         )
     series.sort(key=lambda r: r["start_date"] or "")

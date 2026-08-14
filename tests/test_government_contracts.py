@@ -29,9 +29,12 @@ def test_government_contracts_normalized_json(patch_resolvers):
     assert rows[0]["naics_code"] == "336414"
     assert rows[0]["naics_description"] == "Guided Missile and Space Vehicle Manufacturing"
     assert rows[0]["contract_award_type"] == ""
+    # cik: stamped rows carry the zero-padded string; unstamped rows null
+    assert rows[0]["cik"] is None
 
     assert rows[1]["start_date"] == "2025-06-01"
     assert rows[1]["award_id"] == "CONT_AWD_0001"
+    assert rows[1]["cik"] == "0000936468"
     assert rows[1]["award_amount"] == 50000000.0
     assert rows[1]["awarding_agency"] == "Department of Defense"
     assert rows[1]["awarding_sub_agency"] == "Department of the Army"

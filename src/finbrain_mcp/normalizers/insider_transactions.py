@@ -38,10 +38,15 @@ def normalize_insider_transactions_ticker(obj: Any) -> Dict:
           "usd_value": 88155.0,
           "total_shares": 133100,
           "sec_form4_date": "2024-03-11",
-          "sec_form4_link": "http://www.sec.gov/..."
+          "sec_form4_link": "http://www.sec.gov/...",
+          "cik": "0001018724"
         }, ...
       ]
     }
+
+    `cik` is the SEC Central Index Key of the company as of the record — a
+    10-digit zero-padded STRING (never cast to int; leading zeros are data),
+    null when the record has no entity resolution.
     """
     obj = obj or {}
     rows = obj.get("transactions") or []
@@ -61,6 +66,7 @@ def normalize_insider_transactions_ticker(obj: Any) -> Dict:
                 "total_shares": to_int(it.get("sharesOwned")),
                 "sec_form4_date": it.get("filingDate"),
                 "sec_form4_link": it.get("filingUrl"),
+                "cik": it.get("cik"),
             }
         )
     series.sort(key=lambda r: r["date"] or "")

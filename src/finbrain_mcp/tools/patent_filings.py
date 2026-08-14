@@ -25,7 +25,7 @@ def patent_filings_by_ticker(req: PatentFilingsReq):
                   num_cited_by, assignee_organization, assignee_type,
                   application_filing_date, filing_to_grant_days, inventors,
                   num_inventors, cpc_sections, cpc_subsections,
-                  primary_cpc_section}, ...],
+                  primary_cpc_section, cik}, ...],
         series_count, series_total
       }
     CSV returns the sliced `series`.

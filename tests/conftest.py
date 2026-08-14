@@ -552,6 +552,7 @@ class _CorporateLobbying:
                     "expenses": 120000,
                     "issueCodes": ["TAX", "TEC"],
                     "governmentEntities": ["U.S. Senate", "U.S. House of Representatives"],
+                    "cik": "0000320193",
                 },
                 {
                     "date": "2023-10-20",
@@ -596,6 +597,7 @@ class _GovernmentContracts:
                     "naicsCode": "336411",
                     "naicsDescription": "Aircraft Manufacturing",
                     "contractAwardType": "",
+                    "cik": "0000936468",
                 },
                 {
                     "awardId": "CONT_AWD_0002",
@@ -646,6 +648,7 @@ class _PatentFilings:
                     "cpcSections": ["G", "H"],
                     "cpcSubsections": ["G06", "H04"],
                     "primaryCpcSection": "G",
+                    "cik": "0000320193",
                 },
                 {
                     "patentId": "12345679",
@@ -694,6 +697,7 @@ class _InsiderTransactions:
                     "sharesOwned": 133100,
                     "filingDate": "2024-03-11",
                     "filingUrl": "http://www.sec.gov/Archives/edgar/data/1018724/000101872424000058/xslF345X05/wk-form4_1710189274.xml",
+                    "cik": "0001018724",
                 },
                 {
                     "date": "2024-02-10",

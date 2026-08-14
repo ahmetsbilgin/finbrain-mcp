@@ -29,7 +29,7 @@ def normalize_corporate_lobbying_ticker(obj: Any) -> Dict:
          "registrant_name": "Lobbying Firm LLC",
          "income": 50000.0, "expenses": 75000.0,
          "issue_codes": ["TAX", "ITC"],
-         "government_entities": ["Congress", "Senate"]},
+         "government_entities": ["Congress", "Senate"], "cik": "0000320193"},
         ...
       ]
     }
@@ -52,6 +52,7 @@ def normalize_corporate_lobbying_ticker(obj: Any) -> Dict:
                 "expenses": to_float(it.get("expenses")),
                 "issue_codes": it.get("issueCodes") or [],
                 "government_entities": it.get("governmentEntities") or [],
+                "cik": it.get("cik"),
             }
         )
     series.sort(key=lambda r: r["date"] or "")

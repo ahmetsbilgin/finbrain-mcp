@@ -39,7 +39,7 @@ def normalize_patent_filings_ticker(obj: Any) -> Dict:
          "application_filing_date": "2022-03-15", "filing_to_grant_days": 808,
          "inventors": ["Jane Doe", "John Roe"], "num_inventors": 2,
          "cpc_sections": ["G", "H"], "cpc_subsections": ["G06", "H04"],
-         "primary_cpc_section": "G"},
+         "primary_cpc_section": "G", "cik": "0000320193"},
         ...
       ]
     }
@@ -68,6 +68,7 @@ def normalize_patent_filings_ticker(obj: Any) -> Dict:
                 "cpc_sections": _to_str_list(it.get("cpcSections")),
                 "cpc_subsections": _to_str_list(it.get("cpcSubsections")),
                 "primary_cpc_section": it.get("primaryCpcSection") or "",
+                "cik": it.get("cik"),
             }
         )
     series.sort(key=lambda r: r["patent_date"] or "")

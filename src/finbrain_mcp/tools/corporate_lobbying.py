@@ -23,7 +23,8 @@ def corporate_lobbying_by_ticker(req: CorporateLobbyingReq):
         ticker, name,
         series: [{date, filing_uuid, filing_year, quarter,
                   client_name, registrant_name,
-                  income, expenses, issue_codes, government_entities}, ...],
+                  income, expenses, issue_codes, government_entities,
+                  cik}, ...],
         series_count, series_total
       }
     CSV returns the sliced `series`.

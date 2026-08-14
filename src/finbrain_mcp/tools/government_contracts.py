@@ -24,7 +24,7 @@ def government_contracts_by_ticker(req: GovernmentContractsReq):
         series: [{award_id, award_amount, award_type, awarding_agency,
                   awarding_sub_agency, recipient_name, start_date, end_date,
                   description, naics_code, naics_description,
-                  contract_award_type}, ...],
+                  contract_award_type, cik}, ...],
         series_count, series_total
       }
     CSV returns the sliced `series`.
