@@ -89,6 +89,8 @@ Browse recent news articles for any ticker, or track aggregated daily sentiment 
 
 - 🧹 Consistent, model-friendly shapes (we normalize raw API responses)
 
+- 🏛️ `insider_transactions_by_ticker`, `government_contracts_by_ticker`, `corporate_lobbying_by_ticker`, and `patent_filings_by_ticker` rows carry `cik` — the company's SEC Central Index Key as of the record, a 10-digit zero-padded **string** (`"0000320193"`; keep it text, the leading zeros are part of the identifier), `null` when the record has no entity resolution. Use it to join rows to SEC-keyed datasets (EDGAR filings, 13F holdings) or a security master
+
 - 🔑 Provide your API key via the `FINBRAIN_API_KEY` environment variable (a shell env var or your MCP client's `env` block)
 
 ----------

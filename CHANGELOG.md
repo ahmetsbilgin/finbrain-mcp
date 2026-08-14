@@ -5,11 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.2.7] - 2026-08-14
 
 ### Added
 
 - **`cik` field on four datasets**: `insider_transactions_by_ticker`, `government_contracts_by_ticker`, `corporate_lobbying_by_ticker`, and `patent_filings_by_ticker` now emit `cik` on every `series` row (and in the CSV format's columns) — the SEC Central Index Key of the company as of that record, passed through from the v2 API as a 10-digit zero-padded **string** (`"0000320193"`; never cast to int — leading zeros are data). Rows without an entity resolution carry `null`. Tool and normalizer docstrings document the field so an agent can join FinBrain rows to SEC-keyed datasets without guessing
+- **Documentation**: README bullet documenting `cik` on the four tools (string typing, null case, join use)
 
 ## [0.2.6] - 2026-07-28
 
