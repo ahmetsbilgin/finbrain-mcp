@@ -53,9 +53,43 @@ def normalize_app_ratings_ticker(obj: Any) -> Dict:
                 "play_store_install_count": to_int(android.get("installCount")),
             }
         )
-    series.sort(key=lambda r: r["date"])
+    series.sort(key=lambda r: r["date"] or "")
+
+    # Granular view: one entry per app per platform, most-rated first.
+    #
+    # `series` above is the blended per-date view, which necessarily reports
+    # only the company's biggest app on each platform. A company can publish
+    # many - Apple has 140 on iOS - so an answer drawn from `series` alone can
+    # silently describe one app as though it covered the whole company.
+    apps: List[Dict] = []
+    for app in obj.get("apps") or []:
+        if not isinstance(app, dict):
+            continue
+        observations = [
+            {
+                "date": o.get("date"),
+                "score": to_float(o.get("score")),
+                "ratings_count": to_int(o.get("ratingsCount")),
+                "install_count": to_int(o.get("installCount")),
+            }
+            for o in (app.get("observations") or [])
+            if isinstance(o, dict)
+        ]
+        observations.sort(key=lambda r: r["date"] or "")
+        apps.append(
+            {
+                "platform": app.get("platform"),
+                # None for observations predating per-app keying: the platform
+                # is known, the app is not.
+                "app_id": app.get("appId"),
+                "app_name": app.get("appName"),
+                "observations": observations,
+            }
+        )
+
     return {
         "ticker": obj.get("symbol"),
         "name": obj.get("name"),
         "series": series,
+        "apps": apps,
     }

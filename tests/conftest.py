@@ -73,7 +73,9 @@ class _Recent:
             },
         ]
 
-    def analyst_ratings(self, *, limit=None, market=None, region=None, as_dataframe=False):
+    def analyst_ratings(
+        self, *, limit=None, market=None, region=None, as_dataframe=False
+    ):
         return [
             {
                 "symbol": "AAPL",
@@ -88,7 +90,9 @@ class _Recent:
 
 
 class _Screener:
-    def predictions_daily(self, *, market=None, region=None, limit=None, as_dataframe=False):
+    def predictions_daily(
+        self, *, market=None, region=None, limit=None, as_dataframe=False
+    ):
         return [
             {
                 "symbol": "STX",
@@ -108,18 +112,32 @@ class _Screener:
             },
         ]
 
-    def predictions_monthly(self, *, market=None, region=None, limit=None, as_dataframe=False):
+    def predictions_monthly(
+        self, *, market=None, region=None, limit=None, as_dataframe=False
+    ):
         return self.predictions_daily(
             market=market, region=region, limit=limit, as_dataframe=as_dataframe
         )
 
     def sentiment(self, *, limit=None, market=None, region=None, as_dataframe=False):
         return [
-            {"symbol": "AAPL", "name": "Apple Inc.", "date": "2026-01-19", "score": 0.45},
-            {"symbol": "MSFT", "name": "Microsoft Corp.", "date": "2026-01-19", "score": -0.12},
+            {
+                "symbol": "AAPL",
+                "name": "Apple Inc.",
+                "date": "2026-01-19",
+                "score": 0.45,
+            },
+            {
+                "symbol": "MSFT",
+                "name": "Microsoft Corp.",
+                "date": "2026-01-19",
+                "score": -0.12,
+            },
         ]
 
-    def analyst_ratings(self, *, limit=None, market=None, region=None, as_dataframe=False):
+    def analyst_ratings(
+        self, *, limit=None, market=None, region=None, as_dataframe=False
+    ):
         return [
             {
                 "symbol": "AAPL",
@@ -187,7 +205,9 @@ class _Screener:
             },
         ]
 
-    def put_call_ratio(self, *, limit=None, market=None, region=None, as_dataframe=False):
+    def put_call_ratio(
+        self, *, limit=None, market=None, region=None, as_dataframe=False
+    ):
         return [
             {
                 "symbol": "AAPL",
@@ -286,7 +306,9 @@ class _Screener:
             },
         }
 
-    def reddit_mentions(self, *, limit=None, market=None, region=None, as_dataframe=False):
+    def reddit_mentions(
+        self, *, limit=None, market=None, region=None, as_dataframe=False
+    ):
         return {
             "data": [
                 {
@@ -404,6 +426,55 @@ class _AppRatings:
                         "ratingsCount": 567421,
                         "installCount": None,
                     },
+                },
+            ],
+            # Per-app view: two iOS apps plus one observation predating
+            # per-app keying (platform known, app not).
+            "apps": [
+                {
+                    "platform": "ios",
+                    "appId": "297606951",
+                    "appName": "Amazon Shopping",
+                    "observations": [
+                        {
+                            "date": "2024-01-26",
+                            "score": 4.07,
+                            "ratingsCount": 88293,
+                            "installCount": None,
+                        },
+                        {
+                            "date": "2024-02-02",
+                            "score": 4.07,
+                            "ratingsCount": 88533,
+                            "installCount": None,
+                        },
+                    ],
+                },
+                {
+                    "platform": "ios",
+                    "appId": "374254473",
+                    "appName": "Amazon Prime Video",
+                    "observations": [
+                        {
+                            "date": "2024-02-02",
+                            "score": 3.9,
+                            "ratingsCount": 12000,
+                            "installCount": None,
+                        }
+                    ],
+                },
+                {
+                    "platform": "android",
+                    "appId": None,
+                    "appName": None,
+                    "observations": [
+                        {
+                            "date": "2024-02-02",
+                            "score": 3.75,
+                            "ratingsCount": 567996,
+                            "installCount": None,
+                        }
+                    ],
                 },
             ],
         }
@@ -551,7 +622,10 @@ class _CorporateLobbying:
                     "income": 150000,
                     "expenses": 120000,
                     "issueCodes": ["TAX", "TEC"],
-                    "governmentEntities": ["U.S. Senate", "U.S. House of Representatives"],
+                    "governmentEntities": [
+                        "U.S. Senate",
+                        "U.S. House of Representatives",
+                    ],
                     "cik": "0000320193",
                 },
                 {

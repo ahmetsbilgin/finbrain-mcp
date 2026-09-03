@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **Per-app app ratings**: `app_ratings_by_ticker` now emits `apps` and `app_count` alongside the blended `series`, passed through from the v2 API's new `apps[]`. `apps` is a **summary** — `platform`, `app_id`, `app_name`, `observation_count`, `latest_score`, `latest_ratings_count` — deliberately carrying no observations: a company with 140 apps would otherwise flood an agent's context with data nobody asked for. The workflow is discover then fetch
+- **`app_id` parameter**: passing it returns that one app's own observations as `series` (`date`, `score`, `ratings_count`, `install_count`) with `app_id`, `app_name` and `platform` on the payload, instead of the blended view. An unknown `app_id` returns an `error` plus `available_app_ids`, since an empty series would read as "this app has no data"
+- **Documentation**: README bullet covering `apps`, the summary-not-observations shape, the `app_id` workflow and the null-`app_id` case; tool and normalizer docstrings describe both response shapes
+
+### Notes
+
+- Purely additive: a call without `app_id` returns the same `series` as before, and an API deployment predating `apps[]` yields an empty `apps` with `app_count` 0
+- No `finbrain-python` floor bump: the SDK passes the app-ratings response through unchanged, so `apps[]` arrives on the currently pinned version
+- With `format="csv"`, the CSV is still the sliced `series`, so it follows whichever series was selected — the blended columns by default, and the per-app columns under `app_id`
+- Observations predating per-app keying appear with `app_id` `null` and are listed rather than hidden — the platform is known, the app is not
+
 ## [0.2.7] - 2026-08-14
 
 ### Added

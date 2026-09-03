@@ -89,6 +89,8 @@ Browse recent news articles for any ticker, or track aggregated daily sentiment 
 
 - 🧹 Consistent, model-friendly shapes (we normalize raw API responses)
 
+- 📱 `app_ratings_by_ticker` returns a blended `series` — one row per date, carrying the company's biggest app on each store — plus `apps`, a summary of every app it publishes (`platform`, `app_id`, `app_name`, `observation_count`, `latest_score`, `latest_ratings_count`) and `app_count`. A company can publish many apps (Apple has 140 on iOS), so answering a per-app question from `series` would describe one app as though it covered the whole company: read `apps` to see what exists, then pass `app_id` to get that app's own observations. The summary carries no observations by design — 140 apps' history would flood the context. `app_id` is `null` on rows predating per-app keying (the platform is known, the app is not), and an unknown `app_id` returns `available_app_ids` rather than an empty series
+
 - 🏛️ `insider_transactions_by_ticker`, `government_contracts_by_ticker`, `corporate_lobbying_by_ticker`, and `patent_filings_by_ticker` rows carry `cik` — the company's SEC Central Index Key as of the record, a 10-digit zero-padded **string** (`"0000320193"`; keep it text, the leading zeros are part of the identifier), `null` when the record has no entity resolution. Use it to join rows to SEC-keyed datasets (EDGAR filings, 13F holdings) or a security master
 
 - 🔑 Provide your API key via the `FINBRAIN_API_KEY` environment variable (a shell env var or your MCP client's `env` block)
