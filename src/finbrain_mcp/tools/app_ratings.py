@@ -1,5 +1,5 @@
 from __future__ import annotations
-from typing import Optional, Literal
+from typing import Any, Optional, Literal
 from pydantic import BaseModel, Field
 from ..registry import mcp
 from ..auth import resolve_api_key
@@ -58,6 +58,7 @@ def app_ratings_by_ticker(req: AppRatingsReq):
     }
     apps = obj.get("apps") or []
 
+    match: dict[str, Any] | None = None
     if req.app_id is not None:
         match = next((a for a in apps if a.get("app_id") == req.app_id), None)
         if match is None:
@@ -87,7 +88,7 @@ def app_ratings_by_ticker(req: AppRatingsReq):
         "series_total": len(series),
     }
 
-    if req.app_id is not None:
+    if req.app_id is not None and match is not None:
         payload["app_id"] = req.app_id
         payload["app_name"] = match.get("app_name")
         payload["platform"] = match.get("platform")
