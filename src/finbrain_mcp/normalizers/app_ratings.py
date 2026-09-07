@@ -22,6 +22,7 @@ def normalize_app_ratings_ticker(obj: Any) -> Dict:
     -> {
       "ticker": "AMZN",
       "name": "Amazon.com Inc",
+      "cik": "0001018724",
       "series": [
         {
           "date": "2024-02-02",
@@ -90,6 +91,12 @@ def normalize_app_ratings_ticker(obj: Any) -> Dict:
     return {
         "ticker": obj.get("symbol"),
         "name": obj.get("name"),
+        # SEC Central Index Key of the company, a 10-digit zero-padded STRING
+        # (leading zeros are data), null for issuers without an SEC
+        # registration such as non-US listings. Same field the insider,
+        # lobbying, contracts and patents normalizers carry, so a caller can
+        # join across datasets on the entity rather than on the symbol.
+        "cik": obj.get("cik"),
         "series": series,
         "apps": apps,
     }

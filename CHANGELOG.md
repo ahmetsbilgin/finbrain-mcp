@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **`cik` on app ratings**: `app_ratings_by_ticker` now emits the company's SEC Central Index Key, matching the insider, lobbying, contracts and patents tools. A 10-digit zero-padded string, `null` for an issuer with no SEC registration such as a non-US listing, present on the summary answer, the single-`app_id` answer and the unknown-`app_id` error alike. It is what lets an agent join app ratings to the other datasets by company: a ticker gets renamed (BK became BNY) and recycled, a CIK does not
+
 ## [0.3.0] - 2026-09-04
 
 ### Added

@@ -408,6 +408,7 @@ class _AppRatings:
         return {
             "symbol": symbol,
             "name": "Amazon.com Inc",
+            "cik": "0001018724",
             "data": [
                 {
                     "date": "2024-02-02",

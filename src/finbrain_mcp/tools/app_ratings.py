@@ -53,6 +53,7 @@ def app_ratings_by_ticker(req: AppRatingsReq):
     obj = client.app_ratings_ticker(req.ticker, req.date_from, req.date_to) or {
         "ticker": req.ticker,
         "name": None,
+        "cik": None,
         "series": [],
         "apps": [],
     }
@@ -67,6 +68,7 @@ def app_ratings_by_ticker(req: AppRatingsReq):
                 "format": "json",
                 "ticker": obj.get("ticker"),
                 "name": obj.get("name"),
+                "cik": obj.get("cik"),
                 "error": f"app_id {req.app_id!r} not found for {req.ticker}",
                 "available_app_ids": available,
             }
@@ -83,6 +85,9 @@ def app_ratings_by_ticker(req: AppRatingsReq):
         "format": "json",
         "ticker": obj.get("ticker"),
         "name": obj.get("name"),
+        # 10-digit zero-padded string, null when the issuer has no SEC
+        # registration; joins this answer to the other FinBrain datasets.
+        "cik": obj.get("cik"),
         "series": series_slice,
         "series_count": len(series_slice),
         "series_total": len(series),

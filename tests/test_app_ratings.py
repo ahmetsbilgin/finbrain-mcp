@@ -108,3 +108,28 @@ def test_app_ratings_blended_series_unchanged(patch_resolvers):
 
     assert out["series_count"] == 1
     assert "play_store_score" in out["series"][0]
+
+
+def test_app_ratings_carries_the_company_cik(patch_resolvers):
+    """The entity anchor travels with the answer, like the other datasets.
+
+    A caller joining app ratings to insider or lobbying data joins on the
+    company, not the symbol: symbols get renamed and recycled, CIKs do not.
+    """
+    patch_resolvers(mod)
+    out = mod.app_ratings_by_ticker(mod.AppRatingsReq(ticker="AMZN", limit=1))
+    assert out["cik"] == "0001018724"
+    assert isinstance(out["cik"], str)          # leading zeros are data
+
+    # also on the single-app answer and on the unknown-app error
+    one = mod.app_ratings_by_ticker(mod.AppRatingsReq(ticker="AMZN", app_id="1108187390"))
+    assert one["cik"] == "0001018724"
+    missing = mod.app_ratings_by_ticker(mod.AppRatingsReq(ticker="AMZN", app_id="nope"))
+    assert missing["cik"] == "0001018724"
+
+
+def test_app_ratings_cik_is_null_for_an_issuer_without_one(patch_resolvers, monkeypatch):
+    patch_resolvers(mod)
+    from finbrain_mcp.normalizers.app_ratings import normalize_app_ratings_ticker
+    out = normalize_app_ratings_ticker({"symbol": "SAP.DE", "name": "SAP SE", "data": [], "apps": []})
+    assert out["cik"] is None
