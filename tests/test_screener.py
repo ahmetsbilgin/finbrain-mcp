@@ -35,6 +35,7 @@ def test_screener_insider_trading(patch_resolvers):
     assert row["transaction_type"] == "Sale"
     assert row["shares"] == 5000
     assert row["total_value"] == 950000
+    assert "value_flag" in row and row["value_flag"] is None
 
 
 def test_screener_house_trades(patch_resolvers):
@@ -48,6 +49,8 @@ def test_screener_house_trades(patch_resolvers):
     assert row["trade_type"] == "Purchase"
     assert row["disclosure_date"] == "2026-01-28"
     assert row["owner"] == "JT"
+    assert row["amount_as_filed"] == "$1,000,001-$5,000,000"
+    assert row["amount_flag"] is None
 
 
 def test_screener_senate_trades(patch_resolvers):

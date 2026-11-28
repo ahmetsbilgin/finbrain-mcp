@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **`value_flag` on insider rows**: `insider_transactions_by_ticker` and `screener_insider_trading` now emit the API's `valueFlag`. It is `null` on normal rows and `"price_implausible"` when the filer typed the total proceeds into the price field (about 300 rows in the whole archive); those rows' `price` and `usd_value` / `total_value` must not be summed. Until now the normalizers dropped the field, so an agent adding up insider dollars had no way to tell. Tool and normalizer docstrings now also state that the value is shares × price, and that only `Purchase` and `Sale` are open-market trades
+- **Amount metadata on the congress screeners**: `screener_house_trades` and `screener_senate_trades` rows now carry `amount_as_filed` and `amount_flag`, the same fields `house_trades_by_ticker` and `senate_trades_by_ticker` have carried since 0.2.x. The API sends them on screener rows; the normalizer dropped them
+- **Senate pause noted** in the `senate_trades_by_ticker` and `screener_senate_trades` descriptions: no Senate filings after 2026-10-22 while collection is paused
+
+### Notes
+
+- Purely additive; no `finbrain-python` floor bump, since the SDK passes both fields through unchanged
+
 ## [0.3.1] - 2026-09-07
 
 ### Added

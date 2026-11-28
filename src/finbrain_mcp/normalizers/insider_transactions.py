@@ -20,7 +20,9 @@ def normalize_insider_transactions_ticker(obj: Any) -> Dict:
           "totalValue": 88155,
           "sharesOwned": 133100,
           "filingDate": "2024-03-11",
-          "filingUrl": "http://www.sec.gov/..."
+          "filingUrl": "http://www.sec.gov/...",
+          "cik": "0001018724",
+          "valueFlag": null
         }, ...
       ]
     }
@@ -39,7 +41,8 @@ def normalize_insider_transactions_ticker(obj: Any) -> Dict:
           "total_shares": 133100,
           "sec_form4_date": "2024-03-11",
           "sec_form4_link": "http://www.sec.gov/...",
-          "cik": "0001018724"
+          "cik": "0001018724",
+          "value_flag": null
         }, ...
       ]
     }
@@ -47,6 +50,14 @@ def normalize_insider_transactions_ticker(obj: Any) -> Dict:
     `cik` is the SEC Central Index Key of the company as of the record — a
     10-digit zero-padded STRING (never cast to int; leading zeros are data),
     null when the record has no entity resolution.
+
+    ``usd_value`` is shares x price on every row (derivative rows: notional at
+    the exercise price). ``value_flag`` (the API's ``valueFlag``) is ``None``
+    on normal rows and ``"price_implausible"`` when the filer typed the total
+    proceeds into the price field: that row's ``price`` and ``usd_value`` are
+    not usable, so leave it out of any dollar sum or average. Only open-market
+    ``Purchase`` and ``Sale`` rows are trades at the insider's own initiative;
+    the other transaction types are awards, option mechanics and transfers.
     """
     obj = obj or {}
     rows = obj.get("transactions") or []
@@ -67,6 +78,7 @@ def normalize_insider_transactions_ticker(obj: Any) -> Dict:
                 "sec_form4_date": it.get("filingDate"),
                 "sec_form4_link": it.get("filingUrl"),
                 "cik": it.get("cik"),
+                "value_flag": it.get("valueFlag"),
             }
         )
     series.sort(key=lambda r: r["date"] or "")

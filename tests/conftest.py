@@ -161,6 +161,7 @@ class _Screener:
                 "transactionType": "Sale",
                 "shares": 5000,
                 "totalValue": 950000,
+                "valueFlag": None,
             },
         ]
 
@@ -175,6 +176,8 @@ class _Screener:
                 "amount": "$1,000,001 - $5,000,000",
                 "owner": "JT",
                 "disclosureDate": "2026-01-28",
+                "amountRaw": "$1,000,001-$5,000,000",
+                "amountFlag": None,
             },
         ]
 
@@ -785,6 +788,7 @@ class _InsiderTransactions:
                     "sharesOwned": 200000,
                     "filingDate": "2024-02-12",
                     "filingUrl": "http://www.sec.gov/some/other/link.xml",
+                    "valueFlag": "price_implausible",
                 },
             ],
         }

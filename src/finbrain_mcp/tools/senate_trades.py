@@ -43,6 +43,9 @@ def senate_trades_by_ticker(req: SenateTradesReq):
     `amount_flag` is "review" or "ambiguous" when the filed amount could not
     be safely normalized (amount_raw keeps the filed string, or "Unknown");
     both are null on all other rows.
+    Senate collection has been paused since 2026-10-22 (the Senate site
+    refuses automated access), so no newer Senate filings appear; House
+    collection continues.
     CSV returns the sliced `series`.
     """
     client = FBClient(resolve_api_key())

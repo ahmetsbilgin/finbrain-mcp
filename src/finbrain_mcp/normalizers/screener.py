@@ -57,8 +57,14 @@ def normalize_screener_analyst_ratings(items: Any) -> List[Dict]:
 def normalize_screener_insider_trading(items: Any) -> List[Dict]:
     """
     V2 screener insider trading rows.
-    [{symbol, name, date, insider, relationship, transactionType, shares, totalValue}]
-    -> [{ticker, name, date, insider_name, relationship, transaction_type, shares, total_value}]
+    [{symbol, name, date, insider, relationship, transactionType, shares, totalValue,
+      valueFlag}]
+    -> [{ticker, name, date, insider_name, relationship, transaction_type, shares,
+        total_value, value_flag}]
+
+    ``value_flag`` is ``None`` on normal rows and ``"price_implausible"`` when the
+    filer typed the total proceeds into the price field; leave such rows out of
+    any dollar sum or average.
     """
     out: list[dict] = []
     for it in _rows(items):
@@ -74,6 +80,7 @@ def normalize_screener_insider_trading(items: Any) -> List[Dict]:
                 "transaction_type": it.get("transactionType"),
                 "shares": to_int(it.get("shares")),
                 "total_value": to_float(it.get("totalValue")),
+                "value_flag": it.get("valueFlag"),
             }
         )
     return out
@@ -83,9 +90,14 @@ def normalize_screener_congress(items: Any) -> List[Dict]:
     """
     V2 screener congress (house/senate) rows.
     [{symbol, name, date, politician, transactionType, amount, disclosureDate,
-      owner}]
+      owner, amountRaw, amountFlag}]
     -> [{ticker, name, date, politician, trade_type, amount, disclosure_date,
-        owner}]
+        owner, amount_as_filed, amount_flag}]
+
+    ``amount_as_filed`` and ``amount_flag`` mean the same as on the per-ticker
+    House and Senate tools: the filed string where ``amount`` was normalized
+    to its STOCK Act bracket, and "review" or "ambiguous" where it could not
+    be; both ``None`` on clean rows.
 
     ``disclosure_date`` is when the trade was publicly disclosed; ``date`` is
     when it was executed. ``owner`` is the beneficial owner of the traded
@@ -107,6 +119,8 @@ def normalize_screener_congress(items: Any) -> List[Dict]:
                 "amount": it.get("amount"),
                 "disclosure_date": it.get("disclosureDate"),
                 "owner": it.get("owner"),
+                "amount_as_filed": it.get("amountRaw"),
+                "amount_flag": it.get("amountFlag"),
             }
         )
     return out

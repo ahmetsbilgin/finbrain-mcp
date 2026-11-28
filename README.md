@@ -93,6 +93,8 @@ Browse recent news articles for any ticker, or track aggregated daily sentiment 
 
 - 🏛️ `insider_transactions_by_ticker`, `government_contracts_by_ticker`, `corporate_lobbying_by_ticker`, and `patent_filings_by_ticker` rows carry `cik` — the company's SEC Central Index Key as of the record, a 10-digit zero-padded **string** (`"0000320193"`; keep it text, the leading zeros are part of the identifier), `null` when the record has no entity resolution. Use it to join rows to SEC-keyed datasets (EDGAR filings, 13F holdings) or a security master
 
+- 💵 Insider rows (`insider_transactions_by_ticker` and `screener_insider_trading`) carry `value_flag`: `null` on normal rows, `"price_implausible"` when the filer typed the total proceeds into the price field. Leave flagged rows out of any dollar sum or average. `usd_value` / `total_value` is shares × price on every other row (derivative rows: notional at the exercise price), and only `Purchase` and `Sale` are open-market trades; the other transaction types are awards, option mechanics and transfers
+
 - 🔑 Provide your API key via the `FINBRAIN_API_KEY` environment variable (a shell env var or your MCP client's `env` block)
 
 ----------

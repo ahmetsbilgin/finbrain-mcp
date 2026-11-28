@@ -24,10 +24,16 @@ def insider_transactions_by_ticker(req: InsiderReq):
         ticker, name,
         series: [{date, insider_name, relationship, transaction_type,
                   price, shares, usd_value, total_shares,
-                  sec_form4_date, sec_form4_link, cik}, ...],
+                  sec_form4_date, sec_form4_link, cik, value_flag}, ...],
         series_count, series_total
       }
     CSV: sliced `series` as CSV.
+
+    usd_value is shares x price. value_flag is null on normal rows and
+    "price_implausible" when the filer typed the total proceeds into the
+    price field: exclude those rows from any dollar sum or average. Only
+    Purchase and Sale are open-market trades; the other transaction types
+    are awards, option mechanics and transfers.
     """
     client = FBClient(resolve_api_key())
     obj = client.insider_transactions_ticker(

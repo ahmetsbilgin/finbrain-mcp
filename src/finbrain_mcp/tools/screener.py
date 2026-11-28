@@ -71,7 +71,9 @@ def screener_insider_trading(req: ScreenerLimitOnlyReq):
     """
     Screen insider trades across all tickers.
     Returns rows with ticker, name, date, insider_name, relationship,
-    transaction_type, shares, total_value.
+    transaction_type, shares, total_value, value_flag. value_flag is null on
+    normal rows and "price_implausible" when the filer typed the total
+    proceeds into the price field: exclude those rows from dollar totals.
     """
     client = FBClient(resolve_api_key())
     rows = client.screener_insider_trading(limit=req.limit) or []
@@ -85,7 +87,8 @@ def screener_house_trades(req: ScreenerLimitOnlyReq):
     disclosure_date (public disclosure date) and owner (beneficial owner of
     the account: "SELF", "SP", "DC", "JT", or an account code). owner and
     disclosure_date are nullable, though rare — historical rows were
-    backfilled upstream.
+    backfilled upstream. amount_as_filed and amount_flag as on
+    house_trades_by_ticker.
     """
     client = FBClient(resolve_api_key())
     rows = client.screener_congress_house(limit=req.limit) or []
@@ -99,7 +102,9 @@ def screener_senate_trades(req: ScreenerLimitOnlyReq):
     disclosure_date (public disclosure date) and owner (beneficial owner of
     the account: "SELF", "SP", "DC", "JT", an account code, or "UNKNOWN"
     for blank Senate filings). owner and disclosure_date are nullable,
-    though rare — historical rows were backfilled upstream.
+    though rare — historical rows were backfilled upstream. amount_as_filed
+    and amount_flag as on senate_trades_by_ticker. Senate collection has been
+    paused since 2026-10-22, so no newer Senate filings appear.
     """
     client = FBClient(resolve_api_key())
     rows = client.screener_congress_senate(limit=req.limit) or []
